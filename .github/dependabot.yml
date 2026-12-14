@@ -1,0 +1,17 @@
+# This repo has no package manifests today, so the only ecosystem is
+# GitHub Actions. It covers workflows under .github/workflows/ as they
+# are added; the copy-paste example in examples/ci/ is not scanned.
+# Minor and patch bumps come as one grouped PR a week; security updates
+# don't wait for this schedule.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    labels: ["dependencies"]
+    groups:
+      actions-minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
