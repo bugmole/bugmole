@@ -1,0 +1,24 @@
+# Checks that the copy-paste examples at least parse.
+name: Validate examples
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: YAML
+        run: find examples .github \( -name '*.yml' -o -name '*.yaml' \) -print0 | xargs -0 -t -n1 yq eval-all 'true' > /dev/null
+      - name: JSON
+        run: find examples -name '*.json' -print0 | xargs -0 -t -n1 jq empty
+      - name: TOML
+        run: find examples -name '*.toml' -print0 | xargs -0 -t -n1 python3 -c 'import sys, tomllib; tomllib.load(open(sys.argv[1], "rb"))'
+      - name: Shell
+        run: find examples -name '*.sh' -print0 | xargs -0 -t shellcheck --shell=bash

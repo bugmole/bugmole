@@ -1,8 +1,7 @@
-# This repo has no package manifests today, so the only ecosystem is
-# GitHub Actions. It covers workflows under .github/workflows/ as they
-# are added; the copy-paste example in examples/ci/ is not scanned.
-# Minor and patch bumps come as one grouped PR a week; security updates
-# don't wait for this schedule.
+# GitHub Actions is the only ecosystem in this repo. This covers the
+# workflows in .github/workflows/; the copy-paste example in examples/ci/
+# is not scanned. Minor and patch bumps come as one grouped PR a week;
+# security updates don't wait for this schedule.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
